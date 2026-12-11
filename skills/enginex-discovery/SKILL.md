@@ -18,7 +18,7 @@ Skip or shrink this skill only for trivial edits.
 
 ## Part 1 - Requirement analysis
 
-Produce a short spec using `templates/feature-spec.md`:
+Produce a short spec using `../enginex/templates/feature-spec.md`:
 
 1. **Goal** - one or two sentences: who needs what, and why.
 2. **Acceptance criteria** - observable behaviors. Each must be testable. Bad: "works well". Good: "Given no network, opening the list shows cached items and an offline banner".

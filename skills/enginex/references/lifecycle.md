@@ -60,7 +60,7 @@ Exit gate: each risk has a mitigation or the user has been told it is unresolved
 Actions:
 - Generate two or three viable approaches, including the smallest one.
 - Compare on correctness, complexity, risk, reversibility, performance, and maintenance cost.
-- Choose one. Record the decision and the rejected alternative. Use `templates/decision-record.md` for significant choices.
+- Choose one. Record the decision and the rejected alternative. Use `../templates/decision-record.md` for significant choices.
 
 Exit gate: one chosen approach with a stated reason.
 

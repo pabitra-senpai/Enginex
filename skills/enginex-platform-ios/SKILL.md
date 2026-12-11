@@ -20,6 +20,19 @@ Platform-specific layer. Universal principles come from the other enginex skills
 - Services behind protocols to allow fakes in tests.
 - Keep business logic free of UI framework imports.
 
+## Project layout and build
+
+- An `.xcodeproj` is one project. An `.xcworkspace` usually means CocoaPods or several projects. When both exist, open the workspace.
+- Target membership decides what ships. A new source file does nothing until it belongs to the app target. Extensions are separate targets with their own Info.plist and entitlements.
+- Read the deployment target from the target's build settings, not from a README. Any API guarded by `#available` must still compile at the minimum supported version.
+- With Swift Package Manager, dependencies resolve into `Package.resolved`; commit it. With CocoaPods, edit the `Podfile`, commit `Podfile.lock`, and never hand-edit `Pods/`.
+- With Xcode available, build from the command line using `xcodebuild -scheme <scheme> -destination <destination> build`. Without macOS, say so and mark build results Unverified.
+
+## Privacy manifest
+
+- Apps and third-party SDKs declare collected data and required-reason APIs in `PrivacyInfo.xcprivacy`. It must be in the target and match what the app actually uses; a missing or inaccurate manifest causes App Store rejection.
+- Every usage description in `Info.plist` must be specific to the feature. Generic text is a common rejection reason.
+
 ## Concurrency
 
 - Use structured concurrency (`async`/`await`, task groups). Tie tasks to view lifetime so they cancel when the view goes away.

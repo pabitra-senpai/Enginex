@@ -35,6 +35,16 @@ scripts/install.sh --user --dry-run
 
 Check the current Claude Code documentation if the skills directory location differs in your version.
 
+## OpenCode
+
+```bash
+scripts/install.sh --opencode
+```
+
+This copies every skill to `${XDG_CONFIG_HOME:-~/.config}/opencode/skill/`, where OpenCode discovers `<name>/SKILL.md`. Use `--project <directory>` for a project-local install instead, or `--target` if your configuration uses a different skills directory. A project-local `AGENTS.md` still works alongside the skills.
+
+Restart the session after installing; OpenCode reads skill descriptions when a session starts.
+
 ## Claude.ai and other places that accept skill files
 
 1. Build the archives:
@@ -58,7 +68,7 @@ Check your agent's documentation for the exact filename and location it expects.
 ```bash
 git pull
 python3 scripts/validate.py
-scripts/install.sh --user
+scripts/install.sh --user      # or --opencode, --project, --target
 ```
 
 The installer replaces folders with the same skill names. Other skills are left untouched.

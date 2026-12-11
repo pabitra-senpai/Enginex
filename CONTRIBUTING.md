@@ -16,7 +16,10 @@ Enginex is only useful if it is accurate, specific, and compact. Contributions s
 skills/<skill-name>/
   SKILL.md            required: frontmatter (name, description) plus instructions
   references/         optional: deeper material, each file linked from SKILL.md
+  templates/          optional: fill-in documents the skill refers to
 ```
+
+Templates referenced by more than one skill live in `skills/enginex/templates/`, because the router is installed with every setup. Reference them from other skills as `../enginex/templates/<file>.md`. The validator rejects a template reference that does not resolve or that points outside `skills/`.
 
 Frontmatter rules:
 
@@ -36,8 +39,10 @@ Body guidelines:
 2. Add references if the body would exceed about 300 lines, and link them from `SKILL.md`.
 3. Add the skill to the routing table in `skills/enginex/SKILL.md` and to `skills/enginex/references/skill-map.md`.
 4. Add it to the tables in `README.md`.
-5. Run `python3 scripts/validate.py`.
+5. Run `python3 scripts/validate.py` and `shellcheck scripts/*.sh`.
 6. Add a line to `CHANGELOG.md`.
+
+Continuous integration runs the validator, a shellcheck pass, and smoke tests for the installer and packager on every push and pull request, so a missing README row or a dead template reference fails the build.
 
 ## Quality bar for changes
 
