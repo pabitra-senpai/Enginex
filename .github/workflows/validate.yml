@@ -35,7 +35,7 @@ jobs:
           test "$installed" -eq "$expected"
           test -f "$tmp/.claude/skills/enginex/SKILL.md"
           test -f "$tmp/.claude/skills/enginex/templates/feature-spec.md"
-          HOME="$tmp" bash scripts/install.sh --opencode
+          HOME="$tmp" XDG_CONFIG_HOME="$tmp/.config" bash scripts/install.sh --opencode
           test -f "$tmp/.config/opencode/skill/enginex/SKILL.md"
 
       - name: Packaging smoke test
