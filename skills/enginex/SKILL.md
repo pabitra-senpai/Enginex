@@ -110,4 +110,4 @@ End every task with a short report:
 4. **Risks and follow-ups** - known gaps, migrations, manual steps.
 5. **How to run or deploy** - exact commands where relevant.
 
-Use [definition-of-done](references/definition-of-done.md) as the final gate, and the templates in the repository `templates/` folder for specs, decision records, and release notes.
+Use [definition-of-done](references/definition-of-done.md) as the final gate, and the files in [templates](templates/) for specs, decision records, project profiles, review checklists, and release notes. The templates ship inside this skill, so they are available wherever Enginex is installed.

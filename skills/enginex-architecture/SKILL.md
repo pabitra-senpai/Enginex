@@ -20,7 +20,7 @@ Covers lifecycle phases 4-5 (strategy, structure). The goal is a structure that 
 3. **Fix dependency direction.** Stable, abstract, business-critical code must not depend on volatile details (UI, framework, database, network). Dependencies point inward toward the domain.
 4. **Define contracts.** Each boundary gets a small explicit interface: inputs, outputs, errors, and ownership of data.
 5. **Choose patterns last,** only where a recurring problem appears. See the pattern table in the reference.
-6. **Record decisions.** For anything costly to reverse, write a decision record using `templates/decision-record.md`.
+6. **Record decisions.** For anything costly to reverse, write a decision record using `../enginex/templates/decision-record.md` (installed alongside this skill).
 7. **Validate with scenarios.** Walk three real scenarios through the design: the main flow, a failure flow, and a change request. If the change request touches many modules, the boundaries are wrong.
 
 ## Principles and their limits

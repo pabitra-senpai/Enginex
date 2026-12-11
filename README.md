@@ -1,5 +1,7 @@
 # Enginex
 
+[![validate](https://github.com/pabitra-senpai/Enginex/actions/workflows/validate.yml/badge.svg)](https://github.com/pabitra-senpai/Enginex/actions/workflows/validate.yml)
+
 **A universal software engineering skill system for AI coding agents.**
 
 Enginex teaches an AI coding agent to work like a disciplined engineer instead of a code generator. It covers the whole lifecycle: understand the request, inspect the existing project, design, implement, test, audit, release, and maintain. It is technology-agnostic at its core, with separate platform skills for facts that only apply to one platform.
@@ -80,20 +82,24 @@ Enginex/
   AGENTS.md              Entry instructions for agents that read a root instruction file
   CONTRIBUTING.md
   CHANGELOG.md
+  SECURITY.md
   LICENSE
   skills/
     enginex/             Router and lifecycle
       SKILL.md
       references/
+      templates/         Feature spec, decision record, project profile, checklists, release notes
     enginex-<domain>/    One folder per skill, each with SKILL.md and optional references/
     enginex-platform-<name>/
-  templates/             Feature spec, decision record, project profile, checklists, release notes
   examples/              Worked end-to-end examples
   scripts/
     validate.py          Repository validator
     package.py           Build .skill archives
     install.sh           Copy skills into an agent's skills folder
+  .github/workflows/     CI: validator, installer and packager smoke tests, shellcheck
 ```
+
+Templates live inside `skills/enginex/templates/` so they are installed together with the skills they are referenced from.
 
 ## Quick start
 
@@ -104,7 +110,9 @@ python3 scripts/validate.py
 scripts/install.sh --user
 ```
 
-See [INSTALL.md](INSTALL.md) for Claude Code, Claude.ai, and other agents.
+`--user` installs into `~/.claude/skills`. For OpenCode use `scripts/install.sh --opencode`; for any other agent use `scripts/install.sh --target <skills-directory>`. Add `--dry-run` first to see what would be copied.
+
+See [INSTALL.md](INSTALL.md) for Claude Code, OpenCode, Claude.ai, and other agents.
 
 ## Usage
 
@@ -131,7 +139,7 @@ See the [examples](examples/README.md) for complete walkthroughs.
 python3 scripts/validate.py
 ```
 
-Checks frontmatter, name and directory match, size limits, broken links, orphaned references, unknown skill names, router coverage, and English-only content.
+Checks frontmatter (including YAML safety), name and directory match, size limits, broken links and images, orphaned or empty references, template paths, unknown skill names, router and skill-map coverage, README drift, and English-only content. CI runs it on every push, together with shellcheck and installer and packager smoke tests.
 
 ## Packaging
 
